@@ -1,0 +1,770 @@
+<echo "# A-gift" >> README.md>
+<git init></git>
+<git add README.md
+<git commit -m "first commit"></git>
+<git branch -M main></git>
+<git remote add origin https://github.com/agengafiz-spec/A-gift.git></git>
+<git push -u origin main></git>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun! - Zootopia Theme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffd6d6 50%, #f5c8c8 100%);
+            color: #5a2a2a;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Header Zootopia Style */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .zootopia-title {
+            font-size: 16pt;
+            margin-bottom: 15px;
+            color: #800000;
+            text-shadow: 2px 2px 0px #ffb6c1;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            font-weight: bold;
+            background: linear-gradient(45deg, #800000, #a52a2a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .birthday-subtitle {
+            font-size: 16pt;
+            color: #800000;
+            margin-bottom: 30px;
+        }
+
+        /* Slides dengan tema Zootopia */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 75vh;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(128, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #800000;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23800000' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Navigasi Slide Zootopia Style */
+        .slide-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            gap: 15px;
+        }
+
+        .nav-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #d9a7a7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #800000;
+        }
+
+        .nav-dot.active {
+            background-color: #800000;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px #ffb6c1;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #800000;
+            color: #ffb6c1;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 14pt;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 2px solid #a52a2a;
+            box-shadow: 0 5px 15px rgba(128, 0, 0, 0.4);
+        }
+
+        .nav-btn:hover {
+            background: #a52a2a;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.6);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        /* Slide 1: Foto dan Nama dengan tema Zootopia */
+        .slide-1 {
+            background: linear-gradient(135deg, rgba(255, 230, 230, 0.9), rgba(255, 220, 220, 0.9));
+        }
+
+        .photo-frame {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid #800000;
+            box-shadow: 0 0 25px rgba(128, 0, 0, 0.4), 0 0 50px rgba(255, 182, 193, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            background: white;
+            padding: 10px;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #800000, #a52a2a, #800000);
+            z-index: -1;
+            animation: rotate 8s linear infinite;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .name-display {
+            font-size: 16pt;
+            margin: 20px 0;
+            color: #800000;
+            padding: 15px 35px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.2);
+            position: relative;
+            font-weight: bold;
+            border: 2px solid #a52a2a;
+        }
+
+        .age-display {
+            font-size: 12pt;
+            color: #800000;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 25px;
+            border-radius: 25px;
+            border: 1px solid #a52a2a;
+        }
+
+        /* Slide 2: Ucapan dengan tema Zootopia */
+        .slide-2 {
+            background: linear-gradient(135deg, rgba(255, 240, 240, 0.9), rgba(255, 230, 230, 0.9));
+            justify-content: center;
+        }
+
+        .birthday-message {
+            max-width: 750px;
+            padding: 45px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(128, 0, 0, 0.15);
+            position: relative;
+            border: 3px solid #800000;
+        }
+
+        .birthday-message::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #800000, #a52a2a, #800000);
+            border-radius: 30px;
+            z-index: -1;
+            animation: borderGlow 4s ease infinite;
+        }
+
+        .message-title {
+            font-size: 16pt;
+            margin-bottom: 30px;
+            color: #800000;
+            font-weight: bold;
+            text-shadow: 1px 1px 0px #ffb6c1;
+        }
+
+        .message-content {
+            font-size: 12pt;
+            line-height: 1.7;
+            color: #5a2a2a;
+            text-align: left;
+        }
+
+        .message-content p {
+            margin-bottom: 18px;
+            padding-left: 10px;
+            border-left: 3px solid #a52a2a;
+        }
+
+        .message-signature {
+            text-align: right;
+            margin-top: 35px;
+            font-style: italic;
+            color: #800000;
+            font-size: 12pt;
+            font-weight: bold;
+        }
+
+        /* Slide 3: Galeri Foto dengan tema Zootopia */
+        .slide-3 {
+            background: linear-gradient(135deg, rgba(255, 235, 235, 0.9), rgba(255, 225, 225, 0.9));
+        }
+
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-frame {
+            width: 170px;
+            height: 170px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #800000;
+            box-shadow: 0 8px 20px rgba(128, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            background: white;
+            padding: 6px;
+            position: relative;
+        }
+
+        .gallery-frame::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #800000, #a52a2a, #800000);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-frame:hover {
+            transform: scale(1.08);
+        }
+
+        .gallery-frame:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .zootopia-quote {
+            max-width: 600px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(128, 0, 0, 0.15);
+            border: 3px solid #800000;
+            position: relative;
+            text-align: center;
+        }
+
+        .zootopia-quote::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #800000, #a52a2a, #800000);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .zootopia-quote h3 {
+            color: #800000;
+            margin-bottom: 20px;
+            font-size: 12pt;
+            font-weight: bold;
+            text-shadow: 1px 1px 0px #ffb6c1;
+        }
+
+        .quote-content {
+            font-size: 10pt;
+            line-height: 1.7;
+            color: #5a2a2a;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            background-color: #800000;
+            opacity: 0.8;
+            border-radius: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: fixed;
+            width: 45px;
+            height: 55px;
+            background: #800000;
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            animation: balloonFloat 18s linear infinite;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 35px;
+            background: #a52a2a;
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Karakter Zootopia */
+        .zootopia-character {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            font-size: 60px;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 4px rgba(128, 0, 0, 0.3));
+        }
+
+        .judy {
+            top: 8%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .nick {
+            top: 12%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .flash {
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 2s;
+            font-size: 50px;
+        }
+
+        .bellwether {
+            bottom: 10%;
+            right: 7%;
+            animation-delay: 1.5s;
+            font-size: 55px;
+        }
+
+        /* Footer Zootopia Style */
+        footer {
+            text-align: center;
+            padding: 35px 0;
+            margin-top: 45px;
+            color: #800000;
+            font-size: 12pt;
+            border-top: 2px solid #a52a2a;
+            position: relative;
+        }
+
+        .hearts {
+            color: #800000;
+            font-size: 14pt;
+            margin: 0 6px;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* Gift Box Zootopia Style */
+        .gift-box {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background: #800000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #ffb6c1;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(128, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid #a52a2a;
+            animation: bounce 2s infinite;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.15);
+            background: #a52a2a;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Police Badge Effect */
+        .badge {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 40px;
+            z-index: 5;
+            animation: spin 4s linear infinite;
+            filter: drop-shadow(2px 2px 4px rgba(128, 0, 0, 0.3));
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+            }
+            
+            .photo-frame {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .gallery-frame {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 12pt;
+            }
+            
+            .zootopia-character {
+                font-size: 45px;
+            }
+            
+            .badge {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Karakter Zootopia -->
+    <div class="badge">🌕</div>
+    <div class="zootopia-character judy">🐰</div>
+    <div class="zootopia-character nick">🦊</div>
+    <div class="zootopia-character flash">🤍</div>
+    <div class="zootopia-character bellwether">👀</div>
+
+    <div class="container">
+        <header>
+            <h1 class="zootopia-title">HAPPY BIRTHDAY DARLING!</h1>
+            <p class="birthday-subtitle">"Alles Gute zum Geburtstag für jemanden, der wertvoll und geliebt ist"</p>
+        </header>
+
+        <div class="slides-container">
+            <!-- Slide 1: Foto dan Nama -->
+            <div class="slide slide-1 active">
+                <div class="photo-frame floating">
+                    <img src="file:///C:/Users/gelor/OneDrive/Pictures/Screenshots/Cuplikan%20layar%202025-11-30%20002804.png" alt="Foto Ulang Tahun">
+                </div>
+                <h1 class="name-display">Nayla Humaira Angga Disastra</h1>
+                <p class="age-display">Ulang Tahun ke-19</p>
+            </div>
+
+            <!-- Slide 2: Ucapan -->
+            <div class="slide slide-2">
+                <div class="birthday-message">
+                    <h2 class="message-title">Selamat Ulang Tahun!</h2>
+                    <div class="message-content">
+                        <p>Good morning darling, may I take your time for a moment ?</p>
+                        <p>Happy birthdayyy the most cute and beloved person, mungkin hadiah ini ga semenarik dan semeriah orang orang dalam memberikan gift kepada orang special mereka.</p>
+                        <p>I dont care about other people gonna say, but I am glad to meet u and know u. Sama seperti hari ini yang beharga, dirimu juga sama beharganya. Semoga di hari yang membahagiakan ini menjadi starter poin dari segala kebaikan yang akan hadir di kehidupanmu.</p>
+                        <p>Aku berharap di umur yang baru ini, kamu bisa menjadi pribadi yang lebih baik, lebih sabar, lebih bijaksana, dan lebih bahagia. Teruslah mengejar mimpi dan jangan pernah ragu untuk menjadi dirimu sendiri. Ingatlah selalu bahwa aku akan selalu ada di sisimu dan mendukungmu.</p>
+                        <p>Enjoy your day, have a blast, and may all your wishes come true. You deserve all the happiness in the world. Happy birthday once again, my dear. 🎉🎂🎈</p>
+                    </div>
+                    <p class="message-signature">From the freaking and annoying person,<br>A.S.Avicenna - fox</p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Galeri Foto -->
+            <div class="slide slide-3">
+                <div class="photo-gallery">
+                    <div class="gallery-frame">
+                        <img src="file:///C:/Users/gelor/Downloads/artworks-NSC5GcxcrgIDMzb9-FSrhTw-t500x500.jpg" alt="Foto 1">
+                    </div>
+                    <div class="gallery-frame">
+                        <img src="file:///C:/Users/gelor/OneDrive/Pictures/Screenshots/Cuplikan%20layar%202025-11-30%20004952.png" alt="Foto 2">
+                    </div>
+                    <div class="gallery-frame">
+                        <img src="file:///C:/Users/gelor/Downloads/images.jpg" alt="Foto 3">
+                    </div>
+                </div>
+
+                <div class="zootopia-quote">
+                    <h3>Quote</h3>
+                    <div class="quote-content">
+                        <p>"Jalur menuju kebenaran mungkin sunyi dan panjang, tetapi setiap langkah kecil adalah kemenangan melawan ketidaktahuan. Jangan pernah meremehkan kekuatan rasa ingin tahu. Bahkan kegelapan yang paling dalam pun harus menyerah pada cahaya tekadmu untuk mencari tahu."</p>
+                        <p> - Sylus (Love and Deepspace)</p>
+                        <p>"Lihat, dunia akan selalu mencoba melabeli kamu. Mereka akan bilang kamu adalah rubah licik, atau kelinci penakut. Jangan biarkan label itu menentukan siapa dirimu. Kenali aturannya, tekuk sedikit, dan tunjukkan pada mereka bahwa satu-satunya yang bisa mengubah dunia adalah kamu."</p>
+                        <p> - Nick Wilde (Zootopia)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Slide -->
+        <button class="nav-btn prev-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn next-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="slide-nav">
+            <div class="nav-dot active" data-slide="0"></div>
+            <div class="nav-dot" data-slide="1"></div>
+            <div class="nav-dot" data-slide="2"></div>
+        </div>
+    </div>
+
+    <div class="gift-box" id="giftBox">
+        <i class="fas fa-gift"></i>
+    </div>
+
+    <footer>
+        <p>Dibuat untuk memperingati hari spesial 5 Desember 2025 <span class="hearts">📸</span> Baru ini yang bisa ku berikan untuk saat ini <span class="hearts">🫶🏻</span></p>
+        <p style="margin-top: 10px; font-size: 10pt;">"From The ENTP to The most beloved ENTJ"</p>
+    </footer>
+
+    <script>
+        // Navigasi Slide
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            // Sembunyikan semua slide
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Hapus status aktif dari semua dot
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Tampilkan slide yang dipilih
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+            
+            // Buat efek visual saat berpindah slide
+            createConfetti();
+        }
+
+        // Event listener untuk tombol navigasi
+        prevBtn.addEventListener('click', () => {
+            let newSlide = currentSlide - 1;
+            if (newSlide < 0) newSlide = slides.length - 1;
+            showSlide(newSlide);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            let newSlide = currentSlide + 1;
+            if (newSlide >= slides.length) newSlide = 0;
+            showSlide(newSlide);
+        });
+
+        // Event listener untuk dot navigasi
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideIndex = parseInt(dot.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+
+        // Gift box effect
+        document.getElementById('giftBox').addEventListener('click', function() {
+            createConfetti();
+            createBalloons();
+            
+            // Show Zootopia-themed alert message
+            alert('ZPD Special Gift for You! 🎁\n"Anyone can be anything!" - Nick Wilde');
+        });
+
+        // Fungsi untuk membuat efek konfeti
+        function createConfetti() {
+            const colors = ['#800000', '#a52a2a', '#ffb6c1', '#5a2a2a'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 12 + 6 + 'px';
+                confetti.style.height = Math.random() * 12 + 6 + 'px';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                // Hapus konfeti setelah animasi selesai
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Fungsi untuk membuat balon
+        function createBalloons() {
+            const colors = ['#800000', '#a52a2a', '#ffb6c1', '#5a2a2a'];
+            
+            for (let i = 0; i < 12; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDuration = Math.random() * 15 + 12 + 's';
+                balloon.style.animationDelay = Math.random() * 4 + 's';
+                
+                document.body.appendChild(balloon);
+                
+                // Hapus balon setelah animasi selesai
+                setTimeout(() => {
+                    balloon.remove();
+                }, 18000);
+            }
+        }
+
+        // Buat efek saat halaman dimuat
+        window.addEventListener('load', function() {
+            createConfetti();
+            createBalloons();
+        });
+    </script>
+</body>
+</html>
